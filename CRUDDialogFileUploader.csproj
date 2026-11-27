@@ -7,19 +7,11 @@
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
   </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Syncfusion.Blazor.Grid">
-      <Version>33.2.12</Version>
-    </PackageReference>
-    <PackageReference Include="Syncfusion.Blazor.Inputs">
-      <Version>33.2.12</Version>
-    </PackageReference>
-    <PackageReference Include="Syncfusion.Blazor.Navigations">
-      <Version>33.2.12</Version>
-    </PackageReference>
-    <PackageReference Include="Syncfusion.Blazor.Themes">
-      <Version>33.2.12</Version>
-    </PackageReference>
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Syncfusion.Blazor.Grid" Version="35.2.13" />
+		<PackageReference Include="Syncfusion.Blazor.Inputs" Version="35.2.13" />
+		<PackageReference Include="Syncfusion.Blazor.Navigations" Version="35.2.13" />
+		<PackageReference Include="Syncfusion.Blazor.Themes" Version="35.2.13" />
+	</ItemGroup>
 
 </Project>
