@@ -21,44 +21,40 @@ This repository demonstrates a practical real-world scenario where users can man
 ## Prerequisites
 
 * [.NET SDK 10.0](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later
-* [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) or later
-* [Visual Studio Code](https://code.visualstudio.com/)
+* [Visual Studio 2026](https://visualstudio.microsoft.com/downloads/) or [Visual Studio Code](https://code.visualstudio.com/)
 
-## Getting Started
+## How to run the project
 
-### Clone the repository
+**Visual Studio 2026**:
+
+* Checkout this project to a location in your disk.
+* Open the project (`CRUDDialogFileUploader.csproj`) file.
+* Restore the NuGet packages.
+* Run the project.
+
+**Visual Studio Code**:
+
+* Checkout this project to a location in your disk.
+* Open the repository folder in Visual Studio Code.
+* Open the integrated terminal.
+* Navigate to the repository root.
 
 ```bash
-git clone https://github.com/SyncfusionExamples/blazor-datagrid-crud-dialog-fileuploader.git
 cd blazor-datagrid-crud-dialog-fileuploader
-```
-
-### Run with Visual Studio
-
-1. Open the solution file using Visual Studio 2022 or later.
-2. Restore the NuGet packages by rebuilding the solution.
-3. Build the project to ensure there are no compilation errors.
-4. Run the project.
-
-### Run with .NET CLI
-
-```bash
-# Restore dependencies
 dotnet restore
-
-# Run the project
 dotnet run
 ```
+
+Open the URL displayed in the terminal after the application starts.
 
 ## References
 
 **Documentation**:
 
-* https://www.syncfusion.com/blazor-components/blazor-datagrid
-* https://www.syncfusion.com/blazor-components/blazor-file-upload
-* https://www.syncfusion.com/blazor-components/blazor-datagrid/editing
+* https://blazor.syncfusion.com/documentation/file-upload/getting-started-with-server-app
+* https://help.syncfusion.com/grid-sdk/blazor/data-grid/editing
 
 **Live example**:
 
-* https://blazor.syncfusion.com/demos/datagrid/dialog-editing?theme=bootstrap5
-* https://blazor.syncfusion.com/demos/file-upload/default-functionalities?theme=bootstrap5
+* https://blazor.syncfusion.com/demos/datagrid/dialog-editing?theme=fluent2
+* https://blazor.syncfusion.com/demos/file-upload/default-functionalities?theme=fluent2
