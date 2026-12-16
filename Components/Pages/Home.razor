@@ -35,8 +35,8 @@
                         </tr>
                         <tr>
                             <div class="image" style="margin-top: 10px; width: 300px">
-                                <SfUploader ID="uploadFiles" AllowedExtensions=".jpg,.png,.jpeg">
-                                    <UploaderEvents ValueChange="OnChange" FileSelected="Selected"></UploaderEvents>
+                                <SfUploader ID="uploadFiles" AllowMultiple="false" AllowedExtensions=".jpg,.png,.jpeg">
+                                    <UploaderEvents ValueChange="OnChange"></UploaderEvents>
                                     <UploaderTemplates>
                                         <Template Context="HttpContext">
                                             @{
@@ -89,15 +89,19 @@
 
     public List<fileInfo> files = new List<fileInfo>();
     public SfGrid<EmployeeDetails> Grid { get; set; }
-    public string UploadedFile { get; set; }
+    public string? UploadedFile { get; set; }
     public List<EmployeeDetails> EmployeeData { get; set; }
 
     public void RowAddingHandler(RowCreatingEventArgs<EmployeeDetails> args)
     {
+        UploadedFile = null;
+        files.Clear();
         Grid.PreventRender(false);
     }
     public void RowEditingHandler(RowEditingEventArgs<EmployeeDetails> args)
     {
+        UploadedFile = null;
+        files.Clear();
         Grid.PreventRender(false);
     }
     public void RowUpdatingHandler(RowUpdatingEventArgs<EmployeeDetails> args)
@@ -112,29 +116,26 @@
     public async Task OnChange(UploadChangeEventArgs args)
     {
         files = new List<fileInfo>();
+        UploadedFile = null;
 
         foreach (var file in args.Files)
         {
-            var path = Path.Combine("wwwroot", "scripts", "Images", "Employees", file.FileInfo.Name);
+            var storedFileName = $"{Guid.NewGuid():N}{Path.GetExtension(file.FileInfo.Name)}";
+            var path = Path.Combine("wwwroot", "scripts", "Images", "Employees", storedFileName);
 
             await using FileStream fileStream =
                 new FileStream(path, FileMode.Create, FileAccess.Write);
 
             await file.File.OpenReadStream(long.MaxValue).CopyToAsync(fileStream);
 
+            UploadedFile ??= storedFileName;
             files.Add(new fileInfo()
             {
-                Path = "scripts/Images/Employees/" + file.FileInfo.Name,
+                Path = "scripts/Images/Employees/" + storedFileName,
                 Name = file.FileInfo.Name,
                 Size = file.FileInfo.Size
             });
         }
-    }
-
-
-    public void Selected(SelectedEventArgs Args)
-    {
-        UploadedFile = Args.FilesData[0].Name;
     }
 
     protected override void OnInitialized()
